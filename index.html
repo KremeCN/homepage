@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KremeCN — Developer / Builder / Explorer</title>
+    <meta
+      name="description"
+      content="KremeCN：偏爱清晰实现、顺手体验与有辨识度作品的开发者。"
+    />
+    <meta name="theme-color" content="#070b16" />
+    <meta name="author" content="KremeCN" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="KremeCN — Developer / Builder / Explorer" />
+    <meta
+      property="og:description"
+      content="KremeCN：偏爱清晰实现、顺手体验与有辨识度作品的开发者。"
+    />
+    <meta property="og:image" content="./og-image.svg" />
+    <meta property="og:site_name" content="KremeCN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KremeCN — Developer / Builder / Explorer" />
+    <meta
+      name="twitter:description"
+      content="KremeCN：偏爱清晰实现、顺手体验与有辨识度作品的开发者。"
+    />
+    <meta name="twitter:image" content="./og-image.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./favicon.svg" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="page-loader" aria-hidden="true">
+      <div class="loader-core">K</div>
+      <div class="loader-line"></div>
+    </div>
+    <canvas class="starfield" aria-hidden="true"></canvas>
+    <div class="page-shell">
+      <div class="noise"></div>
+      <div class="orb orb-a"></div>
+      <div class="orb orb-b"></div>
+      <div class="orb orb-c"></div>
+      <div class="grid-glow"></div>
+
+      <header class="topbar">
+        <div class="topbar-inner container">
+          <a class="brand" href="#home">
+            <span class="brand-mark">K</span>
+            <span class="brand-text">KremeCN</span>
+          </a>
+          <nav class="nav">
+            <a href="#about" data-nav-link>About</a>
+            <a href="#work" data-nav-link>Work</a>
+            <a href="#stack" data-nav-link>Stack</a>
+            <a href="#github-live" data-nav-link>Live</a>
+            <a href="#services" data-nav-link>Services</a>
+            <a href="#links" data-nav-link>Links</a>
+          </nav>
+          <div class="mobile-nav" id="mobile-nav-shell">
+            <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-panel" aria-label="Toggle section navigation">
+              <span class="mobile-nav-toggle-copy">
+                <strong>Sections</strong>
+                <small>Jump quickly</small>
+              </span>
+              <svg class="mobile-nav-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <nav class="mobile-nav-panel" id="mobile-nav-panel" aria-label="Section shortcuts" aria-hidden="true">
+              <a href="#about" data-nav-link>About</a>
+              <a href="#work" data-nav-link>Work</a>
+              <a href="#stack" data-nav-link>Stack</a>
+              <a href="#github-live" data-nav-link>Live</a>
+              <a href="#services" data-nav-link>Services</a>
+              <a href="#links" data-nav-link>Links</a>
+            </nav>
+          </div>
+        </div>
+      </header>
+
+      <main id="home">
+        <section class="hero container reveal">
+          <div class="hero-copy">
+            <p class="eyebrow">KremeCN · Developer · Builder · Explorer</p>
+            <div class="hero-badge-row">
+              <span class="mini-badge">辽宁 · Liaoning</span>
+              <span class="mini-badge">Enjoy coding.</span>
+              <span class="mini-badge">Minecraft / Android / Web</span>
+            </div>
+            <h1>
+              热爱 coding，
+              <span>也在意体验</span>
+              的 KremeCN。
+            </h1>
+            <p class="hero-text">
+              我是 KremeCN。喜欢把问题直接解决，也喜欢把东西做得顺手、干净、像我自己。
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary magnetic" href="https://github.com/KremeCN" target="_blank" rel="noreferrer">GitHub</a>
+              <a class="button button-secondary magnetic" href="#work">View Work</a>
+            </div>
+          </div>
+
+          <aside class="hero-card glass-card floating-card">
+            <div class="status-row">
+              <span class="status-dot"></span>
+              <span>Available for interesting builds</span>
+            </div>
+            <div class="profile-art">
+              <img class="avatar-core" src="https://github.com/KremeCN.png" alt="KremeCN avatar" loading="eager" decoding="async" />
+              <div class="rings"></div>
+              <div class="signal-bars">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+            <div class="profile-meta">
+              <h2>KremeCN</h2>
+              <p>Build useful things. Keep them clean.</p>
+            </div>
+            <ul class="profile-tags">
+              <li>Java</li>
+              <li>Web</li>
+              <li>Geyser</li>
+              <li>Minecraft</li>
+              <li>Android</li>
+            </ul>
+            <div class="hero-card-footer hero-card-footer-education">
+              <div>
+                <span class="footer-label">University</span>
+                <strong>辽宁工程技术大学</strong>
+                <small>Liaoning Technical University</small>
+              </div>
+              <div>
+                <span class="footer-label">Major</span>
+                <strong>软件工程</strong>
+                <small>Software Engineering</small>
+              </div>
+            </div>
+            <div class="hero-card-footer">
+              <div>
+                <span class="footer-label">Approach</span>
+                <strong>Direct / Clean / Recognizable</strong>
+              </div>
+              <div>
+                <span class="footer-label">Preference</span>
+                <strong>Useful things with taste</strong>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="marquee-section reveal">
+          <div class="marquee-track" aria-hidden="true">
+            <div class="marquee-group">
+              <span>Java</span>
+              <span>Frontend</span>
+              <span>Server Tooling</span>
+              <span>Geyser Ecosystem</span>
+              <span>Android Community</span>
+              <span>Visual Taste</span>
+            </div>
+            <div class="marquee-group">
+              <span>Java</span>
+              <span>Frontend</span>
+              <span>Server Tooling</span>
+              <span>Geyser Ecosystem</span>
+              <span>Android Community</span>
+              <span>Visual Taste</span>
+            </div>
+            <div class="marquee-group">
+              <span>Java</span>
+              <span>Frontend</span>
+              <span>Server Tooling</span>
+              <span>Geyser Ecosystem</span>
+              <span>Android Community</span>
+              <span>Visual Taste</span>
+            </div>
+            <div class="marquee-group">
+              <span>Java</span>
+              <span>Frontend</span>
+              <span>Server Tooling</span>
+              <span>Geyser Ecosystem</span>
+              <span>Android Community</span>
+              <span>Visual Taste</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" class="section container reveal">
+          <div class="section-heading">
+            <p class="eyebrow">About</p>
+            <h2>克制表达，拒绝粗糙。</h2>
+          </div>
+          <div class="about-grid">
+            <article class="glass-card info-card accent-card">
+              <span class="card-index">01</span>
+              <h3>工程感</h3>
+              <p>写代码时偏爱稳定、清晰、可维护，让实现本身足够直接，也足够靠谱。</p>
+            </article>
+            <article class="glass-card info-card">
+              <span class="card-index">02</span>
+              <h3>产品感</h3>
+              <p>不只看功能，也看观感、节奏与反馈。</p>
+            </article>
+            <article class="glass-card info-card">
+              <span class="card-index">03</span>
+              <h3>探索欲</h3>
+              <p>从 Minecraft 服务端生态到 Android 社区文化，持续驱动我去折腾、去创造、去把兴趣做成作品。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="work" class="section container reveal">
+          <div class="section-heading split-heading">
+            <div>
+              <p class="eyebrow">Selected Work</p>
+              <h2>这些项目，更像我的长期方向。</h2>
+            </div>
+            <p class="section-note">它们直接反映了我关心的问题与偏爱的实现方式。</p>
+          </div>
+          <div class="project-grid">
+            <article class="project-card glass-card project-featured">
+              <div class="project-topline">
+                <span class="pill">Pinned Project</span>
+                <span class="project-year">Now</span>
+              </div>
+              <h3>BetterPack</h3>
+              <p>
+                面向 Geyser 生态的扩展项目，聚焦 Bedrock resource pack 管理体验。
+                先抓问题，再给出直接实现。
+              </p>
+              <a href="https://github.com/KremeCN/BetterPack" target="_blank" rel="noreferrer">View repository</a>
+            </article>
+            <article class="project-card glass-card">
+              <div class="project-topline">
+                <span class="pill muted">Ecosystem</span>
+              </div>
+              <h3>Geyser Ecosystem Tooling</h3>
+              <p>围绕 Geyser / Bedrock 使用场景持续做扩展、联动与体验补强，让生态能力更完整也更顺手。</p>
+            </article>
+            <article class="project-card glass-card">
+              <div class="project-topline">
+                <span class="pill muted">Interface</span>
+              </div>
+              <h3>Personal Web Interfaces</h3>
+              <p>自己做表达型网页与界面实验，把信息结构、动效节奏和个人辨识度一起打磨出来。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="stack" class="section container reveal">
+          <div class="section-heading split-heading">
+            <div>
+              <p class="eyebrow">Stack Signature</p>
+              <h2>这是我最像自己的能力组合。</h2>
+            </div>
+            <p class="section-note">只留下我会长期打磨的部分。</p>
+          </div>
+          <div class="stack-grid">
+            <article class="stack-card glass-card">
+              <span class="stack-kicker">Build</span>
+              <h3>Java / Plugin Development</h3>
+              <p>偏向插件、扩展和服务端生态，强调稳定输出、明确边界与实用价值。</p>
+            </article>
+            <article class="stack-card glass-card">
+              <span class="stack-kicker">Surface</span>
+              <h3>HTML / CSS / Motion</h3>
+              <p>克制、顺滑、有层次。</p>
+            </article>
+            <article class="stack-card glass-card">
+              <span class="stack-kicker">Taste</span>
+              <h3>Minimal Yet Expressive</h3>
+              <p>坚持少元素、高密度细节，用节奏、材质和层次做出属于 KremeCN 的辨识度。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="github-live" class="section container reveal">
+          <div class="section-heading split-heading">
+            <div>
+              <p class="eyebrow">GitHub Live</p>
+              <h2>让公开记录自己说话。</h2>
+            </div>
+            <p class="section-note">同步 GitHub 资料与最近更新，更接近真实产出。</p>
+          </div>
+          <div class="github-live-summary">
+            <div class="live-strip-card glass-card">
+              <div>
+                <span class="live-label">Local time</span>
+                <strong id="local-time">--:--:--</strong>
+              </div>
+              <div>
+                <span class="live-label">Profile status</span>
+                <strong id="live-status-text">Online · Building</strong>
+              </div>
+              <div>
+                <span class="live-label">Current focus</span>
+                <strong>Minecraft / Web / Identity</strong>
+              </div>
+            </div>
+          </div>
+          <div class="github-live-grid">
+            <article class="github-profile-card glass-card">
+              <div class="github-profile-top">
+                <img id="github-avatar" class="github-avatar" alt="KremeCN avatar" src="https://avatars.githubusercontent.com/u/63275597?v=4" />
+                <div>
+                  <p class="eyebrow small-eyebrow">Profile</p>
+                  <h3 id="github-name">KremeCN</h3>
+                  <p id="github-bio" class="github-bio">Enjoy coding.</p>
+                </div>
+              </div>
+              <div class="github-stats">
+                <article>
+                  <span id="github-repos">23</span>
+                  <small>Repos</small>
+                </article>
+                <article>
+                  <span id="github-followers">9</span>
+                  <small>Followers</small>
+                </article>
+                <article>
+                  <span id="github-following">64</span>
+                  <small>Following</small>
+                </article>
+              </div>
+              <div class="github-meta-list">
+                <div>
+                  <span>Joined GitHub</span>
+                  <strong>2020</strong>
+                </div>
+                <div>
+                  <span>Location</span>
+                  <strong id="github-location">Liaoning</strong>
+                </div>
+                <div>
+                  <span>Profile</span>
+                  <a id="github-profile-link" href="https://github.com/KremeCN" target="_blank" rel="noreferrer">github.com/KremeCN</a>
+                </div>
+                <div>
+                  <span>Status</span>
+                  <strong id="github-status">Loading live data / 正在拉取 GitHub 数据...</strong>
+                </div>
+              </div>
+            </article>
+            <article class="github-repos-card glass-card">
+              <div class="github-repos-head">
+                <div>
+                  <p class="eyebrow small-eyebrow">Repositories</p>
+                  <h3>Recent updates / 最近更新</h3>
+                </div>
+                <a href="https://github.com/KremeCN?tab=repositories" target="_blank" rel="noreferrer">View all</a>
+              </div>
+              <div id="github-repo-list" class="github-repo-list">
+                <article class="repo-item repo-loading">
+                  <div>
+                    <strong>Loading repositories / 正在载入仓库...</strong>
+                    <p>Fetching latest public repositories from GitHub, please wait a moment.</p>
+                  </div>
+                </article>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section container reveal showcase-section">
+          <div class="showcase-grid">
+            <article class="showcase-panel glass-card">
+              <p class="eyebrow">Signal</p>
+              <h2>我不只想被记住为会写代码的人。</h2>
+              <p class="showcase-text">
+                我更在意做事方式：想明白，做扎实，再打磨完整。
+              </p>
+            </article>
+            <article class="status-panel glass-card">
+              <div class="status-panel-top">
+                <span class="panel-dot"></span>
+                <strong>Live profile mode</strong>
+              </div>
+              <div class="status-list">
+                <div>
+                  <span>Style</span>
+                  <strong>Dark glass / cyber minimal</strong>
+                </div>
+                <div>
+                  <span>Energy</span>
+                  <strong>Calm, direct, recognizable</strong>
+                </div>
+                <div>
+                  <span>Build logic</span>
+                  <strong>Build useful things with taste</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section container reveal personal-note-section">
+          <div class="personal-note glass-card">
+            <div>
+              <p class="eyebrow">Personal Note</p>
+              <h2>比起标签，我更想留下真实一点的自己。</h2>
+            </div>
+            <p class="personal-note-text">
+              Clear structure. Direct intent. Details that stay alive.
+            </p>
+          </div>
+        </section>
+
+        <section class="section container reveal">
+          <div class="timeline-shell glass-card">
+            <div class="timeline-copy">
+              <p class="eyebrow">Design Philosophy</p>
+              <h2>想清楚，做扎实，磨到满意。</h2>
+            </div>
+            <div class="timeline-list">
+              <article>
+                <span>01</span>
+                <div>
+                  <h3>Think clearly</h3>
+                  <p>先明确结构与意图，不让页面只剩下“堆效果”。</p>
+                </div>
+              </article>
+              <article>
+                <span>02</span>
+                <div>
+                  <h3>Build directly</h3>
+                  <p>用足够直接的实现完成目标，不做多余抽象。</p>
+                </div>
+              </article>
+              <article>
+                <span>03</span>
+                <div>
+                  <h3>Polish relentlessly</h3>
+                  <p>最后把光感、间距、动效和信息密度都调到舒服的位置。</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section container reveal">
+          <div class="quote-card glass-card">
+            <p class="quote-mark">“</p>
+            <p class="quote-text">Enjoy coding. Build clean. Stay recognizable.</p>
+            <p class="quote-mark quote-mark-end">”</p>
+          </div>
+        </section>
+
+        <section id="services" class="section container reveal">
+          <div class="section-heading split-heading">
+            <div>
+              <p class="eyebrow">Running Services</p>
+              <h2>这些是我实际在运行的服务。</h2>
+            </div>
+            <p class="section-note">不是我原创开发的项目本体，但确实是我在搭建、使用和持续维护的入口。</p>
+          </div>
+          <div class="link-grid">
+            <a class="link-card glass-card" href="https://hub.kimico.de/" target="_blank" rel="noreferrer">
+              <div class="link-card-main">
+                <span class="link-label">AI Gateway</span>
+                <strong>Kreme's Router</strong>
+                <small>Unified access · Deployment · Daily use</small>
+              </div>
+              <span class="link-icon-shell" aria-hidden="true">
+                <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="12" r="1.8"></circle>
+                  <circle cx="18" cy="7" r="1.8"></circle>
+                  <circle cx="18" cy="17" r="1.8"></circle>
+                  <path d="M7.8 12h4.1"></path>
+                  <path d="M11.9 12 16.2 7.9"></path>
+                  <path d="M11.9 12 16.2 16.1"></path>
+                </svg>
+              </span>
+            </a>
+            <a class="link-card glass-card" href="https://mail.kimico.de/" target="_blank" rel="noreferrer">
+              <div class="link-card-main">
+                <span class="link-label">Mail</span>
+                <strong>Kimico Mail</strong>
+                <small>Hosted inbox · Access · Service layer</small>
+              </div>
+              <span class="link-icon-shell" aria-hidden="true">
+                <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="6" width="18" height="12" rx="3"></rect>
+                  <path d="m5 8 7 5 7-5"></path>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <section id="links" class="section container reveal">
+          <div class="section-heading split-heading">
+            <div>
+              <p class="eyebrow">Links</p>
+              <h2>在这些地方找到我。</h2>
+            </div>
+          </div>
+          <div class="link-grid">
+            <a class="link-card glass-card" href="https://github.com/KremeCN" target="_blank" rel="noreferrer">
+              <div class="link-card-main">
+                <span class="link-label">GitHub</span>
+                <strong>@KremeCN</strong>
+                <small>Projects · Activity · Identity</small>
+              </div>
+              <span class="link-icon-shell" aria-hidden="true">
+                <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .5C5.648.5.5 5.648.5 12A11.5 11.5 0 0 0 8.36 22.94c.58.108.79-.252.79-.56 0-.277-.01-1.012-.016-1.986-3.197.694-3.872-1.54-3.872-1.54-.523-1.33-1.277-1.684-1.277-1.684-1.044-.713.079-.699.079-.699 1.154.081 1.761 1.185 1.761 1.185 1.025 1.757 2.69 1.25 3.345.956.104-.743.401-1.25.73-1.538-2.552-.29-5.236-1.276-5.236-5.68 0-1.255.448-2.282 1.182-3.087-.119-.29-.512-1.458.112-3.04 0 0 .964-.309 3.16 1.18A10.98 10.98 0 0 1 12 6.07c.972.004 1.95.132 2.865.387 2.194-1.489 3.156-1.18 3.156-1.18.626 1.582.233 2.75.114 3.04.736.805 1.18 1.832 1.18 3.087 0 4.415-2.688 5.387-5.248 5.671.412.355.779 1.057.779 2.13 0 1.539-.014 2.78-.014 3.159 0 .31.208.673.798.558A11.502 11.502 0 0 0 23.5 12C23.5 5.648 18.352.5 12 .5Z"></path>
+                </svg>
+              </span>
+            </a>
+            <a class="link-card glass-card" href="https://discord.com/users/791885505146388490" target="_blank" rel="noreferrer">
+              <div class="link-card-main">
+                <span class="link-label">Discord</span>
+                <strong>kremecn</strong>
+                <small>Chat · Contact · Presence</small>
+              </div>
+              <span class="link-icon-shell" aria-hidden="true">
+                <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.317 4.369A19.791 19.791 0 0 0 15.43 2.9a.074.074 0 0 0-.078.037c-.212.375-.447.864-.613 1.249a18.27 18.27 0 0 0-5.477 0 12.64 12.64 0 0 0-.62-1.25.077.077 0 0 0-.078-.036 19.736 19.736 0 0 0-4.887 1.47.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028 14.14 14.14 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.1.246.198.372.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.076.076 0 0 0-.04.107c.36.698.77 1.364 1.225 1.993a.076.076 0 0 0 .084.028 19.876 19.876 0 0 0 6.002-3.03.077.077 0 0 0 .03-.055c.5-5.177-.838-9.67-3.548-13.66a.061.061 0 0 0-.031-.03ZM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.175 1.094 2.157 2.418 0 1.334-.956 2.419-2.157 2.419Zm7.974 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.175 1.094 2.157 2.418 0 1.334-.947 2.419-2.157 2.419Z"></path>
+                </svg>
+              </span>
+            </a>
+            <a class="link-card glass-card" href="https://space.bilibili.com/442221025" target="_blank" rel="noreferrer">
+              <div class="link-card-main">
+                <span class="link-label">bilibili</span>
+                <strong>遥彼方Official</strong>
+                <small>Videos · Feed · Community</small>
+              </div>
+              <span class="link-icon-shell" aria-hidden="true">
+                <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="7" width="16" height="12" rx="4"></rect>
+                  <path d="m10 11 5 3-5 3z"></path>
+                  <path d="M9 4 7.5 6"></path>
+                  <path d="M15 4 16.5 6"></path>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <section class="section container reveal final-cta-section">
+          <div class="final-cta glass-card">
+            <div>
+              <p class="eyebrow">Final Frame</p>
+              <h2>看到这里，你已经大致认识我了。</h2>
+            </div>
+            <div class="cta-actions">
+              <a class="button button-primary magnetic" href="https://github.com/KremeCN" target="_blank" rel="noreferrer">Open Profile</a>
+              <a class="button button-secondary magnetic" href="#home">Back to top</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer container">
+        <p>© <span id="year"></span> KremeCN. Built clearly, polished carefully.</p>
+      </footer>
+
+      <div class="utility-dock" aria-label="Quick actions">
+        <button class="utility-button utility-button-primary" id="command-palette-trigger" type="button" aria-label="Open command palette" data-tooltip="Command palette">
+          <svg class="utility-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 1 0 0-6H6a3 3 0 1 0 0 6 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0 0 6h12a3 3 0 0 0 0-6Z"></path>
+          </svg>
+        </button>
+        <button class="utility-button" id="theme-toggle-button" type="button" aria-label="Toggle theme" data-tooltip="Toggle theme">
+          <svg class="utility-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3c0 0-1.21 4.79 1.66 7.66S21 12.79 21 12.79Z"></path>
+          </svg>
+        </button>
+        <button class="utility-button" id="copy-link-button" type="button" aria-label="Copy current link" data-tooltip="Copy link">
+          <svg class="utility-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="10" height="10" rx="2"></rect>
+            <path d="M15 9V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path>
+          </svg>
+        </button>
+        <a class="utility-button utility-button-top" href="#home" aria-label="Back to top" data-tooltip="Back to top">
+          <svg class="utility-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m6 10 6-6 6 6"></path>
+            <path d="M12 4v16"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="command-palette" id="command-palette" aria-hidden="true">
+        <div class="command-backdrop" id="command-backdrop"></div>
+        <div class="command-panel" role="dialog" aria-modal="true" aria-labelledby="command-title" aria-describedby="command-search">
+          <div class="command-head">
+            <div class="command-head-copy">
+              <strong id="command-title">Command Palette</strong>
+              <p>Quick jumps and actions, kept clean.</p>
+            </div>
+            <div class="command-head-meta" aria-label="Open with Control or Command plus K, close with Escape, filter by typing slash">
+              <span class="command-shortcut command-shortcut-mac command-hint-desktop" aria-hidden="true">
+                <b>Ctrl</b>
+                <i>/</i>
+                <b>⌘</b>
+                <em>K</em>
+              </span>
+              <span class="command-shortcut command-shortcut-mac command-hint-desktop" aria-hidden="true">
+                <em>/</em>
+                <i>·</i>
+                <em>Esc</em>
+              </span>
+              <span class="command-hint-mobile" aria-hidden="true">Tap a command to jump</span>
+            </div>
+          </div>
+          <label class="command-search-shell" for="command-search">
+            <span class="command-search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+            </span>
+            <input id="command-search" class="command-search" type="text" placeholder="Filter commands" autocomplete="off" />
+            <span class="command-search-hint command-search-hint-desktop" aria-hidden="true">
+              <span class="command-inline-key command-inline-key-glass">/</span>
+              <span>to filter</span>
+              <span class="command-inline-key command-inline-key-glass">Esc</span>
+            </span>
+            <span class="command-search-hint command-search-hint-mobile" aria-hidden="true">Tap outside to close</span>
+          </label>
+          <div class="command-list-shell">
+            <div class="command-list-label-row">
+              <span>Available commands</span>
+              <span>Jump / Action</span>
+            </div>
+            <div class="command-list" id="command-list">
+              <a class="command-item" href="#about" data-command-item>
+                <div class="command-item-copy">
+                  <strong>Go to About</strong>
+                  <span>Jump to personal overview</span>
+                </div>
+                <span class="command-item-meta">Jump</span>
+              </a>
+              <a class="command-item" href="#work" data-command-item>
+                <div class="command-item-copy">
+                  <strong>Go to Work</strong>
+                  <span>Jump to selected work</span>
+                </div>
+                <span class="command-item-meta">Jump</span>
+              </a>
+              <a class="command-item" href="#github-live" data-command-item>
+                <div class="command-item-copy">
+                  <strong>Open GitHub Live</strong>
+                  <span>See dynamic profile data</span>
+                </div>
+                <span class="command-item-meta">Live</span>
+              </a>
+              <a class="command-item" href="#services" data-command-item>
+                <div class="command-item-copy">
+                  <strong>Go to Running Services</strong>
+                  <span>Jump to hosted services</span>
+                </div>
+                <span class="command-item-meta">Jump</span>
+              </a>
+              <a class="command-item" href="https://github.com/KremeCN" target="_blank" rel="noreferrer" data-command-item>
+                <div class="command-item-copy">
+                  <strong>Open GitHub Profile</strong>
+                  <span>Visit github.com/KremeCN</span>
+                </div>
+                <span class="command-item-meta">Open</span>
+              </a>
+              <a class="command-item" href="https://hub.kimico.de/" target="_blank" rel="noreferrer" data-command-item>
+                <div class="command-item-copy">
+                  <strong>Open Kreme's Router</strong>
+                  <span>Visit hub.kimico.de</span>
+                </div>
+                <span class="command-item-meta">Open</span>
+              </a>
+              <a class="command-item" href="https://mail.kimico.de/" target="_blank" rel="noreferrer" data-command-item>
+                <div class="command-item-copy">
+                  <strong>Open Kimico Mail</strong>
+                  <span>Visit mail.kimico.de</span>
+                </div>
+                <span class="command-item-meta">Open</span>
+              </a>
+              <button class="command-item command-button" id="command-copy-link" type="button" data-command-item>
+                <div class="command-item-copy">
+                  <strong>Copy Current Link</strong>
+                  <span>Copy this page URL</span>
+                </div>
+                <span class="command-item-meta">Action</span>
+              </button>
+            </div>
+            <div class="command-empty-state" id="command-empty-state" hidden>
+              <strong>No matching commands.</strong>
+              <span>Try a shorter keyword or clear the filter.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

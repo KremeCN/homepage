@@ -1,0 +1,10 @@
+{
+  "name": "kremecn-homepage",
+  "private": true,
+  "version": "1.0.0",
+  "description": "KremeCN personal homepage",
+  "scripts": {
+    "dev": "python -m http.server 4173",
+    "serve": "python -m http.server 4173"
+  }
+}
