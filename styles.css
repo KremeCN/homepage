@@ -38,6 +38,44 @@ body {
   overflow-x: hidden;
 }
 
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  transform-origin: var(--theme-reveal-x, 50%) var(--theme-reveal-y, 50%);
+  will-change: clip-path, opacity, filter;
+  backface-visibility: hidden;
+}
+
+::view-transition-new(root) {
+  z-index: 2147483646;
+}
+
+::view-transition-old(root) {
+  z-index: 2147483645;
+}
+
+.theme-reveal-ring {
+  position: fixed;
+  left: var(--theme-reveal-x, 50%);
+  top: var(--theme-reveal-y, 50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2147483647;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.2) 0 14%, rgba(255, 255, 255, 0.1) 20%, rgba(255, 255, 255, 0) 38%),
+    radial-gradient(circle, rgba(124, 156, 255, 0) 56%, rgba(124, 156, 255, 0.48) 66%, rgba(112, 225, 255, 0.28) 75%, rgba(179, 140, 255, 0.12) 84%, rgba(179, 140, 255, 0) 100%);
+  box-shadow:
+    0 0 22px rgba(124, 156, 255, 0.28),
+    0 0 40px rgba(112, 225, 255, 0.18),
+    0 0 62px rgba(179, 140, 255, 0.12);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
 body[data-theme='light'] {
   --bg: #eef3ff;
   --text: #0a1120;
@@ -451,6 +489,15 @@ body[data-theme='light'] .utility-dock::before {
   flex: 0 0 auto;
 }
 
+#theme-toggle-button .utility-icon {
+  transition: transform 220ms ease-out, opacity 180ms ease;
+  transform-origin: center;
+}
+
+body.is-theme-switching #theme-toggle-button .utility-icon {
+  transform: rotate(180deg) scale(0.96);
+}
+
 .utility-button svg {
   display: block;
 }
@@ -549,8 +596,12 @@ body[data-theme='light'] .utility-button::after {
 
 @media (prefers-reduced-motion: reduce) {
   .utility-button::before,
-  .utility-button::after {
+  .utility-button::after,
+  #theme-toggle-button .utility-icon,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
     transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -1618,6 +1669,7 @@ body::after {
 .page-shell {
   position: relative;
   isolation: isolate;
+  z-index: 0;
 }
 
 .container {

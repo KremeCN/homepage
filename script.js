@@ -4,12 +4,16 @@ const state = {
   prefersFinePointer: window.matchMedia('(pointer: fine)').matches,
   prefersReducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   toastTimer: 0,
+  themeTransitionTimer: 0,
+  themeRevealX: '50%',
+  themeRevealY: '50%',
   commandInputMode: 'keyboard',
 };
 
 const elements = {
   year: document.getElementById('year'),
   themeToggleButton: document.getElementById('theme-toggle-button'),
+  themeRevealRing: document.querySelector('.theme-reveal-ring'),
   toast: document.getElementById('toast'),
   commandPalette: document.getElementById('command-palette'),
   commandPanel: document.querySelector('.command-panel'),
@@ -92,9 +96,94 @@ const updateTopButton = () => {
 
 const toggleTheme = () => {
   const nextTheme = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-  applyTheme(nextTheme);
-  window.localStorage.setItem('homepage-theme', nextTheme);
-  showToast(nextTheme === 'light' ? 'Light theme enabled.' : 'Dark theme enabled.');
+
+  const applyNextTheme = () => {
+    applyTheme(nextTheme);
+    window.localStorage.setItem('homepage-theme', nextTheme);
+    showToast(nextTheme === 'light' ? 'Light theme enabled.' : 'Dark theme enabled.');
+  };
+
+  if (state.prefersReducedMotion || !document.startViewTransition) {
+    applyNextTheme();
+    return;
+  }
+
+  const toggleRect = elements.themeToggleButton?.getBoundingClientRect();
+  const revealX = toggleRect ? toggleRect.left + (toggleRect.width / 2) : window.innerWidth / 2;
+  const revealY = toggleRect ? toggleRect.top + (toggleRect.height / 2) : window.innerHeight / 2;
+  const endRadius = Math.hypot(
+    Math.max(revealX, window.innerWidth - revealX),
+    Math.max(revealY, window.innerHeight - revealY),
+  );
+
+  document.documentElement.style.setProperty('--theme-reveal-x', `${revealX}px`);
+  document.documentElement.style.setProperty('--theme-reveal-y', `${revealY}px`);
+  document.documentElement.style.setProperty('--theme-reveal-end-radius', `${endRadius}px`);
+
+  const transition = document.startViewTransition(() => {
+    applyNextTheme();
+  });
+
+  transition.ready.then(() => {
+    document.documentElement.animate(
+      {
+        clipPath: [
+          `circle(${endRadius}px at ${revealX}px ${revealY}px)`,
+          `circle(0 at ${revealX}px ${revealY}px)`,
+        ],
+        opacity: [1, 0.95, 0.86],
+        filter: ['brightness(1)', 'brightness(0.995)', 'brightness(0.985)'],
+      },
+      {
+        duration: 440,
+        easing: 'cubic-bezier(0.55, 0, 1, 0.45)',
+        fill: 'forwards',
+        pseudoElement: '::view-transition-old(root)',
+      },
+    );
+
+    document.documentElement.animate(
+      {
+        clipPath: [
+          `circle(0 at ${revealX}px ${revealY}px)`,
+          `circle(${endRadius}px at ${revealX}px ${revealY}px)`,
+        ],
+        opacity: [0.82, 0.94, 1],
+        filter: ['brightness(1.04)', 'brightness(1.015)', 'brightness(1)'],
+      },
+      {
+        duration: 860,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'forwards',
+        pseudoElement: '::view-transition-new(root)',
+      },
+    );
+
+    if (elements.themeRevealRing) {
+      elements.themeRevealRing.animate(
+        [
+          {
+            opacity: 0,
+            transform: 'translate(-50%, -50%) scale(0.48)',
+          },
+          {
+            opacity: 0.32,
+            transform: 'translate(-50%, -50%) scale(0.96)',
+          },
+          {
+            opacity: 0,
+            transform: `translate(-50%, -50%) scale(${Math.max(endRadius / 88, 1)})`,
+          },
+        ],
+        {
+          duration: 920,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        },
+      );
+    }
+  }).catch(() => {
+    applyNextTheme();
+  });
 };
 
 const setActiveNav = () => {
@@ -235,8 +324,13 @@ const setupMobileNavigation = () => {
 
 const updatePointerGlow = (event) => {
   const { innerWidth, innerHeight } = window;
-  document.body.style.setProperty('--pointer-x', `${(event.clientX / innerWidth) * 100}%`);
-  document.body.style.setProperty('--pointer-y', `${(event.clientY / innerHeight) * 100}%`);
+  const pointerX = `${(event.clientX / innerWidth) * 100}%`;
+  const pointerY = `${(event.clientY / innerHeight) * 100}%`;
+
+  state.themeRevealX = `${event.clientX}px`;
+  state.themeRevealY = `${event.clientY}px`;
+  document.body.style.setProperty('--pointer-x', pointerX);
+  document.body.style.setProperty('--pointer-y', pointerY);
 };
 
 const resetPointerGlow = () => {
