@@ -847,12 +847,6 @@ html.js .sec-head.in .sec-meta::after {
   color: var(--text-3);
 }
 
-.feature-links {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 14px;
-}
 
 .work-rows {
   margin-top: 14px;
@@ -1650,12 +1644,6 @@ html.js [data-stagger].in > *:nth-child(6) { transition-delay: 0.45s; }
     align-items: start;
     padding: 28px 24px;
     gap: 26px;
-  }
-
-  .feature-links {
-    flex-direction: row;
-    align-items: center;
-    gap: 22px;
   }
 
   .work-row {
