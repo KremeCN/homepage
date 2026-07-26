@@ -170,6 +170,11 @@ h1,
 h2 {
   font-family: var(--serif);
   font-weight: 600;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 .arr {
@@ -460,7 +465,12 @@ body.menu-open .menu {
   border-bottom: 1px solid var(--line-weak);
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), padding-left 0.3s var(--ease);
+}
+
+.menu-links a:active,
+.menu-links a:hover {
+  padding-left: 8px;
 }
 
 body.menu-open .menu-links a {
@@ -527,17 +537,48 @@ body.menu-open .menu-links a:nth-child(6) { transition-delay: 0.3s; }
 }
 
 .hero-title {
-  font-size: clamp(46px, 7.4vw, 88px);
-  line-height: 1.18;
-  letter-spacing: 0.005em;
-  max-width: 20ch;
+  font-size: clamp(48px, 8vw, 96px);
+  line-height: 1.16;
+  letter-spacing: 0.01em;
 }
 
-.hero-title .serif-latin {
-  font-size: 1.04em;
-  color: var(--accent-ink);
-  margin-inline: 0.04em;
+.hero-title .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
 }
+
+.hero-title .line > span {
+  display: inline-block;
+}
+
+html.js .hero-title .line > span {
+  transform: translateY(112%);
+  transition: transform 1s var(--ease-out);
+}
+
+html.js body.ready .hero-title .line:nth-child(1) > span {
+  transform: translateY(0);
+  transition-delay: 0.16s;
+}
+
+html.js body.ready .hero-title .line:nth-child(2) > span {
+  transform: translateY(0);
+  transition-delay: 0.3s;
+}
+
+.accent-word {
+  font-style: normal;
+  color: var(--accent-ink);
+}
+
+/* Load cascade for the rest of the hero */
+
+html.js .hero .hero-eyebrow { transition-delay: 0.04s; }
+html.js .hero .hero-text { transition-delay: 0.55s; }
+html.js .hero .hero-meta { transition-delay: 0.68s; }
+html.js .hero .hero-actions { transition-delay: 0.8s; }
 
 .hero-text {
   margin-top: 30px;
@@ -670,6 +711,16 @@ body.menu-open .menu-links a:nth-child(6) { transition-delay: 0.3s; }
   background: var(--line);
 }
 
+html.js .sec-head .sec-meta::after {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.1s var(--ease-out) 0.2s;
+}
+
+html.js .sec-head.in .sec-meta::after {
+  transform: scaleX(1);
+}
+
 .sec-row {
   display: flex;
   align-items: flex-end;
@@ -720,7 +771,8 @@ body.menu-open .menu-links a:nth-child(6) { transition-delay: 0.3s; }
 .about-item h3 {
   font-family: var(--serif);
   font-weight: 600;
-  font-size: 20px;
+  font-size: 23px;
+  letter-spacing: 0.06em;
   margin-bottom: 12px;
 }
 
@@ -732,6 +784,7 @@ body.menu-open .menu-links a:nth-child(6) { transition-delay: 0.3s; }
 /* Work */
 
 .feature {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: end;
@@ -739,11 +792,23 @@ body.menu-open .menu-links a:nth-child(6) { transition-delay: 0.3s; }
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 38px 40px;
-  transition: border-color 0.35s var(--ease);
+  transition: border-color 0.35s var(--ease), background 0.35s var(--ease);
 }
 
 .feature:hover {
   border-color: var(--line-strong);
+  background: var(--bg-tint);
+}
+
+.feature-ghost {
+  position: absolute;
+  top: 26px;
+  right: 34px;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--ghost);
+  pointer-events: none;
+  user-select: none;
 }
 
 .feature-tag {
@@ -912,9 +977,11 @@ body.menu-open .menu-links a:nth-child(6) { transition-delay: 0.3s; }
 }
 
 .live-stats strong {
-  font-size: 21px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--serif-latin);
+  font-style: italic;
+  font-size: 27px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
 }
 
 .live-stats .mono {
@@ -1102,7 +1169,11 @@ body.menu-open .menu-links a:nth-child(6) { transition-delay: 0.3s; }
   gap: 3px;
   font-size: 16px;
   font-weight: 600;
-  transition: color 0.25s var(--ease);
+  transition: color 0.25s var(--ease), transform 0.3s var(--ease);
+}
+
+.row-link:hover .row-title {
+  transform: translateX(4px);
 }
 
 .row-link:hover .row-title {
@@ -1172,14 +1243,18 @@ body.menu-open .menu-links a:nth-child(6) { transition-delay: 0.3s; }
 
 .band-step .mono {
   color: var(--accent-ink);
-  letter-spacing: 0.08em;
-  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px;
 }
 
 .band-step p {
-  margin-top: 12px;
-  font-size: 14px;
-  color: var(--text-2);
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--text-1);
 }
 
 /* 10. Footer ------------------------------------------------ */
@@ -1198,16 +1273,27 @@ body.menu-open .menu-links a:nth-child(6) { transition-delay: 0.3s; }
   text-align: center;
 }
 
+.footer-fleuron {
+  display: block;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--accent-ink);
+  margin-bottom: 30px;
+}
+
 .footer-quote {
-  font-size: clamp(24px, 3.4vw, 34px);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(25px, 3.4vw, 36px);
   line-height: 1.4;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
 }
 
 .footer-sub {
-  margin-top: 18px;
+  margin-top: 16px;
+  font-size: 17px;
   color: var(--text-3);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.03em;
 }
 
 .footer-base {
@@ -1315,6 +1401,7 @@ body.menu-open .menu-links a:nth-child(6) { transition-delay: 0.3s; }
   font-family: var(--sans);
   font-size: 15.5px;
   color: var(--text-1);
+  caret-color: var(--accent);
   padding: 0;
 }
 
@@ -1643,7 +1730,7 @@ html.js [data-stagger].in > *:nth-child(6) { transition-delay: 0.45s; }
 
 @media (max-width: 480px) {
   .hero-title {
-    font-size: clamp(40px, 11.5vw, 52px);
+    font-size: clamp(42px, 12.5vw, 56px);
   }
 
   .hero-meta {
@@ -1683,5 +1770,13 @@ html.js [data-stagger].in > *:nth-child(6) { transition-delay: 0.45s; }
   html.js [data-stagger] > * {
     opacity: 1;
     transform: none;
+  }
+
+  html.js .hero-title .line > span {
+    transform: none;
+  }
+
+  html.js .sec-head .sec-meta::after {
+    transform: scaleX(1);
   }
 }

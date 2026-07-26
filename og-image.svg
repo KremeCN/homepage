@@ -10,9 +10,9 @@
   <rect x="40" y="40" width="1120" height="550" fill="none" stroke="rgba(240,241,244,0.12)" />
   <line x1="88" y1="40" x2="88" y2="590" stroke="rgba(240,241,244,0.05)" />
   <line x1="1112" y1="40" x2="1112" y2="590" stroke="rgba(240,241,244,0.05)" />
-  <text x="88" y="128" fill="rgba(240,241,244,0.45)" font-family="'JetBrains Mono', Consolas, monospace" font-size="20" letter-spacing="6">KREMECN — DEVELOPER · BUILDER · EXPLORER</text>
+  <text x="88" y="128" fill="rgba(240,241,244,0.45)" font-family="'JetBrains Mono', Consolas, monospace" font-size="20" letter-spacing="6">KREMECN — DEVELOPER · TOOLMAKER · EXPLORER</text>
   <text x="82" y="330" fill="#f0f1f4" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="150">KremeCN<tspan fill="#7c9cff">.</tspan></text>
-  <text x="88" y="428" fill="rgba(240,241,244,0.72)" font-family="'Noto Serif SC', 'Songti SC', SimSun, serif" font-size="42">热爱 coding，也在意体验。</text>
+  <text x="88" y="428" fill="rgba(240,241,244,0.72)" font-family="'Noto Serif SC', 'Songti SC', SimSun, serif" font-size="42">写清楚的代码，做讲究的东西。</text>
   <circle cx="96" cy="516" r="5" fill="#5fd39a" />
   <text x="114" y="523" fill="rgba(240,241,244,0.45)" font-family="'JetBrains Mono', Consolas, monospace" font-size="19" letter-spacing="2">Available for interesting builds</text>
   <text x="1112" y="523" text-anchor="end" fill="rgba(240,241,244,0.45)" font-family="'JetBrains Mono', Consolas, monospace" font-size="19" letter-spacing="2">github.com/KremeCN</text>

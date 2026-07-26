@@ -1,7 +1,7 @@
 {
   "name": "KremeCN Personal Homepage",
   "short_name": "KremeCN",
-  "description": "KremeCN 的个人主页：开发、创意、产品感与高质感网页体验。",
+  "description": "KremeCN 的个人主页：写清楚的代码，做讲究的东西。",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#0b0c0f",

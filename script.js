@@ -558,6 +558,8 @@
   setupMenu();
   setupPalette();
 
+  window.requestAnimationFrame(() => document.body.classList.add('ready'));
+
   if (els.year) els.year.textContent = String(new Date().getFullYear());
 
   updateClock();
