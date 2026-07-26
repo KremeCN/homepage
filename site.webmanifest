@@ -4,8 +4,8 @@
   "description": "KremeCN 的个人主页：开发、创意、产品感与高质感网页体验。",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#070b16",
-  "theme_color": "#070b16",
+  "background_color": "#0b0c0f",
+  "theme_color": "#0b0c0f",
   "icons": [
     {
       "src": "./favicon.svg",
