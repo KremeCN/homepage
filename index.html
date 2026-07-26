@@ -125,7 +125,7 @@
           <span class="line"><span>做<em class="accent-word">讲究</em>的东西。</span></span>
         </h1>
         <p class="hero-text" data-reveal>
-          我是 KremeCN。写 Java，也写网页，常年泡在 Minecraft 服务端生态里。东西不求多，每一件都要经得起用、经得起看。
+          我是 KremeCN。喜欢给自己造工具：AI 代理、电视客户端、Minecraft 服务端扩展。东西不求多，每一件都要经得起用、经得起看。
         </p>
         <div class="hero-meta mono" data-reveal>
           <span class="status">
@@ -172,7 +172,7 @@
           <article class="about-item">
             <span class="ghost-num serif-latin" aria-hidden="true">03</span>
             <h3>折腾</h3>
-            <p>从 Minecraft 服务端生态到 Android 社区，兴趣驱动的折腾，最后都长成了作品和审美。</p>
+            <p>从 Minecraft 服务端、Android 社区到 AI 接口，兴趣驱动的折腾，最后都长成了作品和审美。</p>
           </article>
         </div>
       </section>
@@ -192,35 +192,56 @@
           <span class="feature-ghost serif-latin" aria-hidden="true">01</span>
           <div class="feature-main">
             <p class="mono feature-tag">
-              <span class="pill-dot" aria-hidden="true"></span>Pinned Project · Now
+              <span class="pill-dot" aria-hidden="true"></span>Featured · Android &amp; iOS
             </p>
-            <h3 class="feature-title">BetterPack</h3>
+            <h3 class="feature-title">LiteWebTV</h3>
             <p class="feature-text">
-              面向 Geyser 生态的扩展，只专注一件事：让 Bedrock 资源包的管理变得省心。从真实痛点出发，用最直接的方式实现。
+              一款轻量优雅的 WebTV 软件：Kotlin 主程序，配一个 SwiftUI 原生 iOS 客户端。把“看电视”这件事做得干净、顺手、不打扰。
             </p>
-            <p class="mono feature-stack">Java · Geyser · Bedrock Resource Packs</p>
+            <p class="mono feature-stack">Kotlin · SwiftUI · Android &amp; iOS</p>
           </div>
-          <a class="btn feature-link" href="https://github.com/KremeCN/BetterPack" target="_blank" rel="noreferrer">
-            View repository <span class="arr" aria-hidden="true">↗</span>
-          </a>
+          <div class="feature-links">
+            <a class="btn" href="https://github.com/KremeCN/LiteWebTV" target="_blank" rel="noreferrer">
+              View repository <span class="arr" aria-hidden="true">↗</span>
+            </a>
+            <a class="link-plain mono" href="https://github.com/KremeCN/LiteWebTV-iOS" target="_blank" rel="noreferrer">
+              iOS client <span class="arr" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </article>
         <div class="work-rows" data-reveal data-stagger>
-          <article class="work-row">
+          <a class="work-row" href="https://github.com/KremeCN/vision-wrapper" target="_blank" rel="noreferrer">
             <span class="mono work-index" aria-hidden="true">02</span>
             <div class="work-copy">
-              <h3>Geyser Ecosystem Tooling</h3>
-              <p>围绕 Geyser / Bedrock 的真实使用场景，做小而实的工具，补上生态里缺的那几块拼图。</p>
+              <h3>vision-wrapper</h3>
+              <p>OpenAI 兼容的生图代理：把对话式生图、改图接进任意客户端，本地存图，直接回 markdown 图链。</p>
             </div>
-            <span class="mono work-kind">Ecosystem</span>
-          </article>
-          <article class="work-row">
+            <span class="mono work-kind">AI Infra</span>
+          </a>
+          <a class="work-row" href="https://github.com/KremeCN/call-id-scrubber" target="_blank" rel="noreferrer">
             <span class="mono work-index" aria-hidden="true">03</span>
             <div class="work-copy">
-              <h3>Personal Web Interfaces</h3>
-              <p>用网页做表达实验：信息怎么排，动效怎么呼吸，页面怎么长得像自己。</p>
+              <h3>call-id-scrubber</h3>
+              <p>轻量 FastAPI 反代，把 JSON / SSE 里超长的 call &amp; tool ID 压短再转发，响应时原样还原。</p>
             </div>
-            <span class="mono work-kind">Interface</span>
-          </article>
+            <span class="mono work-kind">Proxy</span>
+          </a>
+          <a class="work-row" href="https://github.com/KremeCN/NTECloud-AutoCheckin" target="_blank" rel="noreferrer">
+            <span class="mono work-index" aria-hidden="true">04</span>
+            <div class="work-copy">
+              <h3>NTECloud-AutoCheckin</h3>
+              <p>云游戏自动签到脚本：GitHub Actions 定时跑，多账号支持，还在继续打磨。</p>
+            </div>
+            <span class="mono work-kind">Automation</span>
+          </a>
+          <a class="work-row" href="https://github.com/KremeCN/BetterPack" target="_blank" rel="noreferrer">
+            <span class="mono work-index" aria-hidden="true">05</span>
+            <div class="work-copy">
+              <h3>BetterPack</h3>
+              <p>给 Geyser 生态写的扩展，让 Bedrock 玩家的资源包管理更省心。老本行，还在维护。</p>
+            </div>
+            <span class="mono work-kind">Minecraft</span>
+          </a>
         </div>
       </section>
 
@@ -238,8 +259,13 @@
         <div class="stack-rows" data-reveal data-stagger>
           <div class="stack-row">
             <span class="mono stack-kicker">Build</span>
-            <h3>Java · Plugin Development</h3>
-            <p>服务端插件与扩展是主场：边界清楚，行为稳定，装上就能用。</p>
+            <h3>Java · Kotlin · SwiftUI</h3>
+            <p>从 Geyser 服务端扩展到双端客户端，写装上就能用、用着不闹心的东西。</p>
+          </div>
+          <div class="stack-row">
+            <span class="mono stack-kicker">Glue</span>
+            <h3>Python · TypeScript · Proxies</h3>
+            <p>代理、网关、自动化脚本：把不顺手的接口，改造到顺手为止。</p>
           </div>
           <div class="stack-row">
             <span class="mono stack-kicker">Surface</span>
