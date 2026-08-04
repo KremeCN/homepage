@@ -1,15 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7c9cff" />
-      <stop offset="100%" stop-color="#b38cff" />
-    </linearGradient>
-    <radialGradient id="bg" cx="30%" cy="20%" r="90%">
-      <stop offset="0%" stop-color="#101a33" />
-      <stop offset="100%" stop-color="#070b16" />
-    </radialGradient>
-  </defs>
-  <rect width="256" height="256" rx="64" fill="url(#bg)" />
-  <rect x="36" y="36" width="184" height="184" rx="52" fill="none" stroke="rgba(255,255,255,0.14)" />
-  <path d="M83 64h33v46l40-46h40l-54 60 59 68h-42l-43-50v50H83V64Z" fill="url(#g)" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#0b0c0f" />
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.5" fill="none" stroke="rgba(240,241,244,0.16)" stroke-width="1.5" />
+  <text x="28" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="40" fill="#f0f1f4">K</text>
+  <circle cx="45" cy="42.5" r="3.4" fill="#7c9cff" />
 </svg>
